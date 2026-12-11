@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jahnavi vishnubhotla</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="transition.css">
+  <script src="transition.js"></script>
+  <style>
+    /* 2Dumb + 3Dumb by Tension Type, licence in fonts/ */
+    @font-face { font-family: "3Dumb"; src: url("fonts/3Dumb.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "2Dumb"; src: url("fonts/2Dumb.ttf") format("truetype"); font-display: swap; }
+
+    :root { --ink: #f6efe9; --ink-bg: #120a0d; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+            --line: color-mix(in srgb, var(--ink) 22%, transparent); }
+    html, body { margin: 0; height: 100%; background: #120a0d; overflow: hidden; }
+    body { font-family: var(--mono); touch-action: none; }
+
+    #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; opacity: 0; transition: opacity 0.6s; }
+    #stage.ready { opacity: 1; }
+
+    .quads { position: fixed; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; }
+    .quad { display: grid; place-items: center; outline: none; text-decoration: none; }
+    .word {
+      font: 400 clamp(30px, 6.2vw, 130px) / 1 "3Dumb", var(--mono); letter-spacing: 0.02em; text-transform: lowercase; text-align: center;
+      white-space: pre-line; color: var(--c); opacity: 0; transition: opacity 0.35s;
+      text-shadow: 0 0 28px var(--s), 0 0 8px var(--s), 0 0 40px var(--c);
+    }
+    .quad.on .word { opacity: 1; }
+    .quad[href="projects.html"] .word { view-transition-name: projects-title; }
+    .quad[href="experience.html"] .word { view-transition-name: experience-title; }
+    .quad[href="contact.html"] .word { view-transition-name: contact-title; }
+    .quad[href="about.html"] .word { view-transition-name: about-title; }
+    .glitch { text-shadow: 3px 0 0 rgba(255, 40, 140, 0.7), -3px 0 0 rgba(40, 230, 255, 0.6), 0 0 28px var(--s) !important; }
+
+    #name {
+      position: fixed; top: 5vh; left: 50%; transform: translateX(-50%); margin: 0; z-index: 4;
+      padding: 14px 28px; white-space: nowrap; cursor: default; outline: none;
+      font: 400 clamp(30px, 5vw, 86px) "3Dumb", var(--mono); letter-spacing: 0.04em;
+      color: var(--ink);
+      transition: color 0.8s, top 1.7s cubic-bezier(0.65, 0, 0.25, 1), transform 1.7s cubic-bezier(0.65, 0, 0.25, 1);
+      text-shadow: 0 0 18px var(--ink-bg), 0 0 5px var(--ink-bg);
+    }
+    #name.landing { top: 50%; transform: translate(-50%, -50%); }
+    #name span { display: inline-block; transition: font-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    #name.say span { font-size: 0.64em; }
+    #name.glitch { text-shadow: 3px 0 0 rgba(255, 40, 140, 0.7), -3px 0 0 rgba(40, 230, 255, 0.6), 0 0 18px var(--ink-bg) !important; }
+
+    #ticker {
+      position: fixed; left: 0; right: 0; bottom: 0; height: 68px; z-index: 5; overflow: hidden;
+      display: flex; align-items: center; color: var(--ink);
+      background: color-mix(in srgb, var(--ink-bg) 80%, transparent);
+      border-top: 1px solid var(--line);
+      transition: color 0.8s, background 0.8s;
+      font: 400 21px "2Dumb", var(--mono); letter-spacing: 0.03em;
+    }
+    #track { display: flex; flex: none; white-space: nowrap; will-change: transform; }
+    .item { position: relative; padding: 0 38px; }
+    .item::after { content: "◆"; position: absolute; right: -6px; opacity: 0.55; font-size: 11px; }
+
+    #nav { position: fixed; left: 28px; top: 50%; transform: translateY(-50%); z-index: 4;
+           display: flex; flex-direction: column; gap: 6px; }
+    #nav a {
+      display: block; padding: 8px 6px; color: var(--ink); text-decoration: none; outline: none;
+      font: 400 22px "3Dumb", var(--mono); letter-spacing: 0.04em; text-transform: lowercase; opacity: 0.65;
+      text-shadow: 0 0 14px var(--ink-bg), 0 0 4px var(--ink-bg);
+      transition: opacity 0.3s, color 0.8s, transform 0.3s;
+    }
+    #nav a::before { content: "◆"; display: inline-block; width: 0; overflow: hidden; margin-right: 0; font-size: 9px;
+                     vertical-align: 1px; transition: width 0.3s, margin 0.3s; }
+    #nav a:hover, #nav a:focus-visible, #nav a.on { opacity: 1; transform: translateX(4px); }
+    #nav a.on::before, #nav a:hover::before { width: 12px; margin-right: 6px; }
+
+    /* add to the bank */
+    #add {
+      position: fixed; right: 14px; bottom: 18px; height: 32px; z-index: 6; padding: 0 12px; cursor: pointer;
+      color: var(--ink); background: var(--ink-bg); border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+      font: 400 15px "2Dumb", var(--mono); letter-spacing: 0.03em;
+      transition: color 0.8s, background 0.3s;
+    }
+    #add:hover, #add:focus-visible, #add[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 14%, var(--ink-bg)); outline: none; }
+    #drop {
+      position: fixed; right: 14px; bottom: 60px; z-index: 6; width: min(340px, calc(100vw - 28px)); box-sizing: border-box;
+      display: grid; gap: 10px; padding: 16px;
+      color: var(--ink); background: var(--ink-bg); border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+      font: 400 13px var(--mono);
+    }
+    #drop[hidden] { display: none; }
+    #drop label { font: 400 24px "3Dumb", var(--mono); letter-spacing: 0.03em; }
+    #drop p { margin: -4px 0 2px; opacity: 0.6; }
+    #drop textarea, #drop input {
+      box-sizing: border-box; width: 100%; padding: 8px 10px; resize: none; font: inherit; color: inherit;
+      background: transparent; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 0;
+    }
+    #drop textarea:focus, #drop input:focus { outline: none; border-color: var(--ink); }
+    #drop ::placeholder { color: inherit; opacity: 0.4; }
+    #drop .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 34px; }
+    #drop button {
+      padding: 6px 18px; cursor: pointer; color: var(--ink-bg); background: var(--ink); border: 0;
+      font: 400 20px "2Dumb", var(--mono);
+    }
+    #drop button:disabled { opacity: 0.5; cursor: default; }
+    .trap { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <nav class="quads" aria-label="Sections">
+    <a class="quad" href="projects.html"  style="--c:#ffc83d; --s:#3a0430"><span class="word"></span></a>
+    <a class="quad" href="experience.html" style="--c:#7fb6ff; --s:#06145e"><span class="word"></span></a>
+    <a class="quad" href="about.html"      style="--c:#f2c9d4; --s:#0f2a24"><span class="word"></span></a>
+    <a class="quad" href="contact.html"    style="--c:#eeeeee; --s:#262626"><span class="word"></span></a>
+  </nav>
+
+  <nav id="nav" aria-label="Main">
+    <a href="projects.html" data-k="0">Projects</a>
+    <a href="experience.html" data-k="1">Experience</a>
+    <a href="about.html" data-k="2">About me</a>
+    <a href="contact.html" data-k="3">Resume / Contact</a>
+  </nav>
+
+  <h1 id="name" class="landing" tabindex="0" aria-label="Jahnavi Vishnubhotla"></h1>
+
+  <div id="ticker" aria-hidden="true"><div id="track"></div></div>
+
+  <button id="add" type="button" aria-expanded="false" aria-controls="drop">+ add to the bank</button>
+  <form id="drop" hidden>
+    <label for="drop-text">add to the bank!</label>
+    <p>a fact, a quote, a thought. i read everything before it goes up</p>
+    <textarea id="drop-text" name="message" rows="3" maxlength="200" required></textarea>
+    <input name="name" maxlength="40" placeholder="your name (optional)" autocomplete="off">
+    <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row"><span id="drop-note" role="status"></span><button type="submit">send</button></div>
+  </form>
+
+  <script src="effects.js"></script>
+  <script src="bank.js"></script>
+  <script src="work.js"></script>
+  <script src="drop.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>about me · jahnavi vishnubhotla</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="transition.css">
+  <script src="transition.js"></script>
+  <style>
+    @font-face { font-family: "3Dumb"; src: url("fonts/3Dumb.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "2Dumb"; src: url("fonts/2Dumb.ttf") format("truetype"); font-display: swap; }
+
+    /* same colours as the about me quadrant on the home page (Jade) */
+    :root {
+      --ink: #f2c9d4; --bg: #0f2a24; --deep: #0a1f1a;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --line: color-mix(in srgb, var(--ink) 24%, transparent);
+      --glow: color-mix(in srgb, var(--ink) 50%, transparent);
+    }
+    html { background: var(--bg); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--mono); background: var(--bg);
+      animation: in 0.7s ease-out both;
+    }
+    @keyframes in { from { opacity: 0; } }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 31; pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(2, 12, 9, 0.5));
+    }
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    #crumbs {
+      position: fixed; top: 26px; left: 28px; z-index: 20; display: flex; gap: 10px; align-items: baseline;
+      font: 400 22px "3Dumb", var(--mono); letter-spacing: 0.04em;
+      text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg);
+    }
+    #crumbs a { color: inherit; text-decoration: none; opacity: 0.6; outline: none; transition: opacity 0.3s; }
+    #crumbs a::before { content: "◆"; display: inline-block; width: 0; overflow: hidden; font-size: 9px; vertical-align: 2px;
+                        transition: width 0.3s, margin 0.3s; }
+    #crumbs a:hover, #crumbs a:focus-visible { opacity: 1; }
+    #crumbs a:hover::before, #crumbs a:focus-visible::before { width: 12px; margin-right: 6px; }
+    #crumbs .sep { opacity: 0.35; }
+
+    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: 100vh; }
+
+    #side { padding: 128px 32px 80px clamp(28px, 6vw, 104px); max-width: 560px; }
+    h1 {
+      margin: 0; font: 400 clamp(52px, 6.4vw, 116px) / 1 "3Dumb", var(--mono); letter-spacing: 0.02em;
+      text-shadow: 0 0 26px var(--glow), 0 0 6px color-mix(in srgb, var(--ink) 25%, transparent);
+      view-transition-name: about-title;
+    }
+    .hint { margin: 16px 0 44px; font: 400 19px "2Dumb", var(--mono); opacity: 0.6; }
+
+    /* the arrows are wobbly svg paths drawn by about.js, a bit different every load (underline + circle: scribble.js) */
+    #arrows path {
+      fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+      animation: draw var(--dur, 0.7s) ease-out var(--delay, 0.5s) forwards;
+    }
+    .still path { animation: none; stroke-dashoffset: 0; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    h2 {
+      position: relative; display: inline-block; margin: 0 0 2px; transform: rotate(-2.5deg); transform-origin: left bottom;
+      font: 400 40px "3Dumb", var(--mono); letter-spacing: 0.03em; text-shadow: 0 0 18px var(--glow);
+    }
+    .meta { margin: 14px 0 22px 6px; font: 400 19px "2Dumb", var(--mono); opacity: 0.75; }
+    .edu p { margin: 0 0 18px; max-width: 46ch; font: 400 14px / 1.8 var(--mono); color: color-mix(in srgb, var(--ink) 78%, #fff); }
+    .edu p + p { margin-left: 14px; }
+    .circled { position: relative; white-space: nowrap; }
+
+    #art { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    #lotus { width: 100%; height: 100%; display: block; image-rendering: pixelated; opacity: 0; transition: opacity 1s; }
+    #lotus.ready { opacity: 1; }
+    #art::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to right, var(--bg), transparent 22%);
+    }
+
+    /* the words, scribbled onto the flower like margin notes */
+    #arrows { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible;
+              filter: drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 4px var(--bg)); }
+    #words { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 3; }
+    #words li {
+      position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%) rotate(var(--rot));
+      animation: pop 0.45s cubic-bezier(0.2, 0.8, 0.3, 1.5) both; animation-delay: calc(0.3s + var(--i) * 0.16s);
+    }
+    #words span {
+      display: inline-block; white-space: nowrap; cursor: default;
+      font: 400 var(--size) var(--font), var(--mono); letter-spacing: 0.02em;
+      text-shadow: 0 0 2px var(--bg), 0 0 6px var(--bg), 0 0 14px var(--bg), 0 0 26px var(--glow);
+    }
+    #words span:hover { animation: wiggle 0.45s ease-in-out; }
+    @keyframes pop { from { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot)) scale(0.4); } }
+    @keyframes wiggle { 25% { transform: rotate(-7deg) scale(1.07); } 55% { transform: rotate(5deg) scale(1.09); } 80% { transform: rotate(-2deg) scale(1.03); } }
+
+    @media (max-width: 860px) {
+      main { grid-template-columns: 1fr; }
+      #art { order: -1; position: relative; height: 58vh; }
+      #art::after { background: linear-gradient(to top, var(--bg), transparent 25%); }
+      #side { padding: 8px 20px 64px; }
+      #arrows { display: none; }
+      #words { inset: auto 0 6px 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; padding: 0 14px; }
+      #words li { position: static; transform: rotate(var(--rot)); animation-name: pop-m; }
+      #words span { font-size: 22px; }
+    }
+    @keyframes pop-m { from { opacity: 0; transform: rotate(var(--rot)) scale(0.4); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      body, #words li, #words span:hover { animation: none; }
+      #arrows path { animation: none; stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="crumbs" aria-label="Breadcrumb">
+    <a href="index.html">home</a><span class="sep">/</span><span aria-current="page">about me</span>
+  </nav>
+
+  <main>
+    <section id="side">
+      <h1 id="title">about me</h1>
+      <p class="hint">who am i?</p>
+
+      <h2>education</h2>
+      <p class="meta">UC Davis · Computational Cognitive Science, B.S.<br>2021 – 2025</p>
+      <div class="edu">
+        <p>I studied Computational Cognitive Science at UC Davis, a mix of psychology, philosophy, linguistics, and code, with a CS minor on the side. I took classes in computational linguistics, AI, and HCI, and worked in a lab studying how music affects memory.</p>
+        <p>Outside class I was involved in Davis Data Driven Change, Women in CS, Girls Who Code, and the AI Student Collective, and I won <span class="circled">Judges' Choice at HerHacks</span>.</p>
+      </div>
+    </section>
+
+    <aside id="art">
+      <canvas id="lotus" aria-hidden="true"></canvas>
+      <svg id="arrows" aria-hidden="true"></svg>
+      <ul id="words" aria-label="A few things I am"></ul>
+    </aside>
+  </main>
+
+  <script src="effects.js"></script>
+  <script src="lotus.js"></script>
+  <script src="bank.js"></script>
+  <script src="scribble.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>

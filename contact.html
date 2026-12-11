@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>resume / contact · jahnavi vishnubhotla</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="transition.css">
+  <script src="transition.js"></script>
+  <style>
+    @font-face { font-family: "3Dumb"; src: url("fonts/3Dumb.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "2Dumb"; src: url("fonts/2Dumb.ttf") format("truetype"); font-display: swap; }
+
+    /* same colours as the resume / contact quadrant on the home page (Graphite) */
+    :root {
+      --ink: #eeeeee; --bg: #262626; --deep: #1b1b1b;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --line: color-mix(in srgb, var(--ink) 22%, transparent);
+      --glow: color-mix(in srgb, var(--ink) 45%, transparent);
+    }
+    html { background: var(--bg); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--mono); background: var(--bg);
+      animation: in 0.7s ease-out both;
+    }
+    @keyframes in { from { opacity: 0; } }
+    /* film grain, like the x-ray dither */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: 0.07; mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 31; pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45));
+    }
+    ::selection { background: var(--ink); color: var(--bg); }
+
+    #crumbs {
+      position: fixed; top: 26px; left: 28px; z-index: 20; display: flex; gap: 10px; align-items: baseline;
+      font: 400 22px "3Dumb", var(--mono); letter-spacing: 0.04em;
+      text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg);
+    }
+    #crumbs a { color: inherit; text-decoration: none; opacity: 0.6; outline: none; transition: opacity 0.3s; }
+    #crumbs a::before { content: "◆"; display: inline-block; width: 0; overflow: hidden; font-size: 9px; vertical-align: 2px;
+                        transition: width 0.3s, margin 0.3s; }
+    #crumbs a:hover, #crumbs a:focus-visible { opacity: 1; }
+    #crumbs a:hover::before, #crumbs a:focus-visible::before { width: 12px; margin-right: 6px; }
+    #crumbs .sep { opacity: 0.35; }
+
+    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: 100vh; }
+
+    #side { padding: 128px 32px 80px clamp(28px, 6vw, 104px); max-width: 560px; }
+    h1 {
+      margin: 0; font: 400 clamp(44px, 5vw, 92px) / 1.05 "3Dumb", var(--mono); letter-spacing: 0.02em;
+      text-shadow: 0 0 26px var(--glow), 0 0 6px color-mix(in srgb, var(--ink) 25%, transparent);
+      view-transition-name: contact-title;
+    }
+    .hint { margin: 14px 0 38px; font: 400 19px "2Dumb", var(--mono); opacity: 0.6; }
+
+    /* the form is a letter: written in my handwriting font on pen lines, no boxes */
+    form { display: grid; gap: 18px; max-width: 520px; }
+    .field { display: flex; align-items: baseline; gap: 12px; }
+    .field label { flex: none; font: 400 23px "2Dumb", var(--mono); opacity: 0.7; }
+    .line { position: relative; flex: 1; min-width: 0; color: color-mix(in srgb, var(--ink) 45%, transparent); transition: color 0.3s; }
+    .line:focus-within, .line:hover { color: var(--ink); }
+    input, textarea {
+      box-sizing: border-box; width: 100%; margin: 0; padding: 2px 2px 4px; border: 0; border-radius: 0; outline: none;
+      background: transparent; color: var(--ink); font: 400 23px "2Dumb", var(--mono); letter-spacing: 0.02em;
+    }
+    ::placeholder { color: inherit; opacity: 0.32; }
+    .dear { display: block; margin: 10px 0 -4px; font: 400 34px "3Dumb", var(--mono); transform: rotate(-1.5deg); transform-origin: left;
+            text-shadow: 0 0 18px var(--glow); }
+    /* notebook lines that scroll with the writing */
+    textarea {
+      min-height: calc(40px * 6); resize: none; padding: 0 4px; line-height: 40px;
+      background-image: repeating-linear-gradient(to bottom, transparent 0 39px, color-mix(in srgb, var(--ink) 16%, transparent) 39px 40px);
+      background-attachment: local;
+    }
+    textarea:focus { background-image: repeating-linear-gradient(to bottom, transparent 0 39px, color-mix(in srgb, var(--ink) 30%, transparent) 39px 40px); }
+    .field.sign { margin-top: 4px; }
+    .trap { position: absolute; left: -9999px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; }
+    #status { font: 400 20px "2Dumb", var(--mono); transform: rotate(-1deg); }
+    .send {
+      position: relative; flex: none; margin-right: 14px; padding: 8px 14px; cursor: pointer; border: 0; background: none;
+      color: var(--ink); font: 400 34px "3Dumb", var(--mono); transform: rotate(-4deg);
+      text-shadow: 0 0 16px var(--glow); outline: none;
+    }
+    .send:hover, .send:focus-visible { animation: wiggle 0.45s ease-in-out; }
+    .send:disabled { opacity: 0.45; cursor: default; animation: none; }
+    @keyframes wiggle { 25% { transform: rotate(-9deg) scale(1.06); } 55% { transform: rotate(1deg) scale(1.08); } 80% { transform: rotate(-5deg) scale(1.03); } }
+
+    .elsewhere { margin: 40px 0 0; font: 400 20px "2Dumb", var(--mono); }
+    .elsewhere span { opacity: 0.55; }
+    .elsewhere a { position: relative; color: inherit; text-decoration: none; margin-left: 12px; outline: none; }
+
+    #art { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+    #lotus { width: 100%; height: 100%; display: block; image-rendering: pixelated; opacity: 0; transition: opacity 1s; }
+    #lotus.ready { opacity: 1; }
+    #art::after {   /* soft edge into the form side */
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to right, var(--bg), transparent 22%);
+    }
+
+    /* the resume badge */
+    #resume {
+      position: absolute; left: 50%; top: 50%; z-index: 2; width: 138px; height: 138px; margin: -69px 0 0 -69px;
+      display: grid; place-items: center; border-radius: 50%; color: var(--ink); text-decoration: none; outline: none;
+      background: color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+      border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1.4), box-shadow 0.4s, border-color 0.4s;
+    }
+    #resume:hover, #resume:focus-visible {
+      transform: scale(1.08); border-color: var(--ink);
+      box-shadow: 0 0 34px color-mix(in srgb, var(--ink) 30%, transparent), 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+    #resume svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 16s linear infinite; }
+    #resume text { font: 400 19px "2Dumb", var(--mono); letter-spacing: 0.06em; fill: currentColor; }
+    #resume .mid { position: relative; font: 400 30px / 1 "3Dumb", var(--mono); text-align: center; text-shadow: 0 0 14px var(--glow); }
+    #resume .mid small { display: block; margin-top: 2px; font: 400 15px "2Dumb", var(--mono); transform: rotate(-6deg); opacity: 0.7; }
+    #resume::before {   /* a soft ring that breathes */
+      content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid var(--line);
+      animation: breathe 2.6s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes breathe { 50% { transform: scale(1.07); opacity: 0.25; } }
+
+    @media (max-width: 860px) {
+      main { grid-template-columns: 1fr; }
+      #art { order: -1; position: relative; height: 44vh; }
+      #art::after { background: linear-gradient(to top, var(--bg), transparent 30%); }
+      #side { padding: 12px 20px 64px; }
+      #resume { width: 116px; height: 116px; margin: -58px 0 0 -58px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; }
+      #resume svg, #resume::before { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="crumbs" aria-label="Breadcrumb">
+    <a href="index.html">home</a><span class="sep">/</span><span aria-current="page">resume / contact</span>
+  </nav>
+
+  <main>
+    <section id="side">
+      <h1 id="title">resume / contact</h1>
+      <p class="hint">say hi!</p>
+
+      <form id="mail" novalidate>
+        <div class="field">
+          <label for="f-subject">re:</label>
+          <span class="line"><input id="f-subject" type="text" name="subject" maxlength="150" required placeholder="what's this about?"></span>
+        </div>
+        <label class="dear" for="f-message">dear jahnavi,</label>
+        <textarea id="f-message" name="message" maxlength="5000" required placeholder="write anything"></textarea>
+        <div class="field sign">
+          <label for="f-email">from,</label>
+          <span class="line"><input id="f-email" type="email" name="email" maxlength="200" autocomplete="email" required placeholder="your email"></span>
+        </div>
+        <input class="trap" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="row">
+          <span id="status" role="status"></span>
+          <button type="submit" class="send">send it</button>
+        </div>
+      </form>
+
+      <p class="elsewhere">
+        <span>or find me on</span>
+        <a href="https://github.com/jahnavivish" target="_blank" rel="noopener">github</a>
+        <a href="https://www.linkedin.com/in/jahnavivish" target="_blank" rel="noopener">linkedin</a>
+      </p>
+    </section>
+
+    <aside id="art">
+      <canvas id="lotus" aria-hidden="true"></canvas>
+      <a id="resume" href="Jahnavi-Vishnubhotla-Resume.pdf" target="_blank" rel="noopener" aria-label="Open my resume (PDF)">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="ring" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+          <text><textPath href="#ring" textLength="500" lengthAdjust="spacing">my resume ✦ my resume ✦ my resume ✦ </textPath></text>
+        </svg>
+        <span class="mid" aria-hidden="true">cv<small>open me</small></span>
+      </a>
+    </aside>
+  </main>
+
+  <script src="effects.js"></script>
+  <script src="lotus.js"></script>
+  <script src="scribble.js"></script>
+  <script src="contact.js"></script>
+</body>
+</html>

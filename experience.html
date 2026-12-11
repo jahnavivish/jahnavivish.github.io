@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>experience · jahnavi vishnubhotla</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="transition.css">
+  <script src="transition.js"></script>
+  <style>
+    @font-face { font-family: "3Dumb"; src: url("fonts/3Dumb.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "2Dumb"; src: url("fonts/2Dumb.ttf") format("truetype"); font-display: swap; }
+
+    /* same colours as the experience quadrant on the home page (Y2K) */
+    :root {
+      --ink: #7fb6ff; --bg: #06145e; --deep: #030b3d;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --line: color-mix(in srgb, var(--ink) 24%, transparent);
+      --glow: color-mix(in srgb, var(--ink) 55%, transparent);
+    }
+    html { background: var(--bg); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--mono);
+      background: radial-gradient(ellipse 60% 70% at 74% 50%, color-mix(in srgb, var(--ink) 13%, transparent), transparent 70%), var(--bg);
+      animation: in 0.7s ease-out both;
+    }
+    @keyframes in { from { opacity: 0; } }
+    /* scanlines, a nod to the horizontal-lines look */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 30; pointer-events: none;
+      background: repeating-linear-gradient(to bottom, color-mix(in srgb, var(--ink) 5%, transparent) 0 2px, transparent 2px 5px);
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 31; pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 55%, rgba(1, 4, 28, 0.55));
+    }
+    ::selection { background: var(--ink); color: var(--bg); }
+    a { color: inherit; }
+
+    #crumbs {
+      position: fixed; top: 26px; left: 28px; z-index: 20; display: flex; gap: 10px; align-items: baseline;
+      font: 400 22px "3Dumb", var(--mono); letter-spacing: 0.04em;
+      text-shadow: 0 0 14px var(--bg), 0 0 4px var(--bg);
+    }
+    #crumbs a { text-decoration: none; opacity: 0.6; outline: none; transition: opacity 0.3s; }
+    #crumbs a::before { content: "◆"; display: inline-block; width: 0; overflow: hidden; font-size: 9px; vertical-align: 2px;
+                        transition: width 0.3s, margin 0.3s; }
+    #crumbs a:hover, #crumbs a:focus-visible { opacity: 1; }
+    #crumbs a:hover::before, #crumbs a:focus-visible::before { width: 12px; margin-right: 6px; }
+    #crumbs .sep { opacity: 0.35; }
+
+    main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); min-height: 100vh; }
+
+    #list { padding: 128px 32px 96px clamp(28px, 6vw, 104px); max-width: 600px; }
+    h1 {
+      margin: 0 0 6px; font: 400 clamp(52px, 6.4vw, 116px) / 1 "3Dumb", var(--mono); letter-spacing: 0.02em;
+      text-shadow: 0 0 28px var(--glow), 0 0 8px color-mix(in srgb, var(--ink) 30%, transparent);
+    }
+    #title { view-transition-name: experience-title; }
+    .hint { margin: 16px 0 34px; font: 400 19px "2Dumb", var(--mono); opacity: 0.6; }
+
+    #jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .job {
+      scroll-margin-top: 110px;
+      border: 1px solid var(--line); background: color-mix(in srgb, var(--deep) 60%, transparent);
+      transition: border-color 0.3s, background 0.3s, box-shadow 0.4s;
+      animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(0.25s + var(--i) * 0.08s);
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+    .job:hover { border-color: color-mix(in srgb, var(--ink) 50%, transparent); background: color-mix(in srgb, var(--ink) 6%, var(--deep)); }
+    .job.open {
+      border-color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, var(--deep));
+      box-shadow: 0 0 26px color-mix(in srgb, var(--ink) 22%, transparent), inset 0 0 34px color-mix(in srgb, var(--ink) 7%, transparent);
+    }
+    .job > button {
+      all: unset; box-sizing: border-box; width: 100%; cursor: pointer;
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; align-items: baseline; padding: 16px 20px;
+    }
+    .job > button:focus-visible { outline: 1px dashed var(--ink); outline-offset: -6px; }
+    .num { font: 400 12px var(--mono); opacity: 0.45; letter-spacing: 0.08em; }
+    .name { font: 400 clamp(24px, 2.3vw, 34px) / 1.1 "3Dumb", var(--mono); letter-spacing: 0.03em; text-transform: lowercase; }
+    .open .name { text-shadow: 0 0 18px var(--glow); }
+    .place { grid-column: 2; margin-top: 6px; font: 400 11px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.55; }
+    .sign { grid-row: 1 / span 2; grid-column: 3; align-self: center; font: 400 26px "3Dumb", var(--mono);
+            transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .open .sign { transform: rotate(45deg); }
+
+    .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .open .body { grid-template-rows: 1fr; }
+    .body > div { overflow: hidden; }
+    .inner {
+      padding: 2px 20px 20px calc(20px + 2ch + 16px);
+      font: 400 14px / 1.7 var(--mono); color: color-mix(in srgb, var(--ink) 72%, #fff);
+    }
+    .meta { margin: 0 0 10px; font: 400 18px "2Dumb", var(--mono); color: var(--ink); }
+    .inner p { margin: 0 0 12px; }
+    .inner ul { margin: 0 0 12px; padding: 0; list-style: none; }
+    .inner li { position: relative; padding-left: 18px; margin-bottom: 6px; }
+    .inner li::before { content: "◆"; position: absolute; left: 0; top: 1px; font-size: 9px; opacity: 0.6; }
+    .inner a { text-underline-offset: 3px; text-decoration-color: var(--line); }
+    .inner a:hover { text-decoration-color: var(--ink); }
+    .inner > :last-child { margin-bottom: 0; }
+
+    #globe-wrap {
+      position: sticky; top: 0; height: 100vh; display: grid; place-items: center; align-content: center; gap: 18px;
+      pointer-events: none; user-select: none;
+    }
+    #globe {
+      margin: 0; font-family: var(--mono); line-height: 1.2; white-space: pre; color: var(--ink);
+      filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ink) 45%, transparent));
+      opacity: 0; transition: opacity 1.2s;
+    }
+    #globe.ready { opacity: 1; }
+    #globe .w { opacity: 0.22; }
+    #globe .b { opacity: 0.3; }
+    #globe .p { color: #fff; opacity: 0.55; }
+    #globe .hot { color: #fff; }
+    #globe .ring { color: #fff; opacity: var(--ring, 0); }
+    #globe .halo { color: #fff; opacity: calc(var(--ring, 0) * 0.3); }
+
+    #readout { display: grid; gap: 4px; justify-items: center; text-align: center; }
+    #coords { font: 400 12px var(--mono); letter-spacing: 0.16em; opacity: 0.7; }
+    #label { font: 400 21px "2Dumb", var(--mono); letter-spacing: 0.03em; min-height: 1.2em; text-shadow: 0 0 14px var(--glow); }
+
+    @media (max-width: 860px) {
+      main { grid-template-columns: 1fr; }
+      #globe-wrap {
+        order: -1; z-index: 10; height: 46vh; gap: 8px; padding: 40px 0 22px; box-sizing: border-box;
+        background: linear-gradient(var(--bg) calc(100% - 18px), transparent);
+      }
+      #list { padding: 8px 20px 72px; }
+      .job { scroll-margin-top: 48vh; }
+      h1 { font-size: 52px; }
+      .inner { padding-left: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body, .job { animation: none; }
+      .body, .sign { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="crumbs" aria-label="Breadcrumb">
+    <a href="index.html">home</a><span class="sep">/</span><span aria-current="page">experience</span>
+  </nav>
+
+  <main>
+    <section id="list">
+      <h1 id="title">experience</h1>
+      <p class="hint">click one to fly there</p>
+      <ol id="jobs"></ol>
+    </section>
+
+    <aside id="globe-wrap" aria-hidden="true">
+      <pre id="globe"></pre>
+      <div id="readout"><span id="coords"></span><span id="label"></span></div>
+    </aside>
+  </main>
+
+  <script src="vendor/ascii-globe.js"></script>
+  <script src="experience-bank.js"></script>
+  <script src="experience.js"></script>
+</body>
+</html>
