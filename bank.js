@@ -1,7 +1,7 @@
 // the bank
 
 // what each half of my name scrambles into on hover
-const PRONUNCIATION = { first: "JAH-nuh-vee", last: "vish-new-BOHT-lah" };
+const PRONUNCIATION = { first: "JAH-nuh-vee", last: "vish-noo-BOHT-lah" };
 
 // the words floating around the flower on the about me page
 const ME = [
@@ -9,7 +9,7 @@ const ME = [
   "language nerd",
   "idea machine",
   "daydreamer",
-  "D1 yapper",
+  "yapper",
 ];
 
 // the ticker at the bottom
