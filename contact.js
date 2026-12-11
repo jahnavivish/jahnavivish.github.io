@@ -1,8 +1,8 @@
 // resume / contact page: message form on the left, the lotus in floyd-steinberg on the right
-// (lotus.js) with the resume badge sitting on it. messages go to INBOX through formsubmit.co (no account needed;
-// the very first message sends an activation email to INBOX, click it once and you're set)
+// (lotus.js) with the resume badge sitting on it. messages go to my inbox through formsubmit.co.
+// INBOX is formsubmit's alias for the address, so the real email isn't sitting in the page source
 
-const INBOX = "techtestjahnavi@gmail.com";
+const INBOX = "71f68767312e8cee1252c1e5edcd8202";
 
 startLotus({
   canvas: document.getElementById("lotus"),
@@ -51,7 +51,8 @@ form.addEventListener("submit", async (e) => {
     statusEl.textContent = "sent! i'll get back to you soon ♡";
     const r = sendBtn.getBoundingClientRect();
     if (window.sparkle && !calm) window.sparkle(r.left + r.width / 2, r.top + r.height / 2);
-  } catch {
+  } catch (err) {
+    console.warn("contact form:", err.message);
     statusEl.textContent = "that didn't send, try again?";
   } finally {
     sendBtn.disabled = false;
