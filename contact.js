@@ -1,8 +1,8 @@
 // resume / contact page: message form on the left, the lotus in floyd-steinberg on the right
-// (lotus.js) with the resume badge sitting on it. messages go to my inbox through formsubmit.co.
-// INBOX is formsubmit's alias for the address, so the real email isn't sitting in the page source
+// (lotus.js) with the resume badge sitting on it. messages go to my inbox through formspree
+// (they're also kept in the formspree dashboard)
 
-const INBOX = "71f68767312e8cee1252c1e5edcd8202";
+const FORM_URL = "https://formspree.io/f/mjyrypva";
 
 startLotus({
   canvas: document.getElementById("lotus"),
@@ -33,19 +33,13 @@ form.addEventListener("submit", async (e) => {
   statusEl.textContent = "sending...";
   try {
     if (!data._honey) {
-      const res = await fetch(`https://formsubmit.co/ajax/${INBOX}`, {
+      if (!FORM_URL) throw new Error("no form yet");
+      const res = await fetch(FORM_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          email, subject, message,
-          _subject: `portfolio: ${subject}`,
-          _replyto: email,
-          _template: "box",
-          _captcha: "false",
-        }),
+        body: JSON.stringify({ email, subject, message, _subject: `portfolio: ${subject}` }),
       });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok || String(out.success) !== "true") throw new Error(out.message || res.status);
+      if (!res.ok) throw new Error(res.status);
     }
     form.reset();
     statusEl.textContent = "sent! i'll get back to you soon ♡";
