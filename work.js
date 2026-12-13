@@ -224,6 +224,7 @@ function scrambleTo(el, text, { delay = 0, base = 350, per = 45 } = {}) {
 
 let cur = -1;        // which look the page has, -1 = plain lotus
 let hovered = -1;
+let viaNav = false;  // hovering a side nav link: colour only, no words or lens
 let idle = !calm;    // clip plays on its own until the cursor shows up
 let target = (FRAME_COUNT - 1) / 2;
 const mouse = { x: 0, y: 0, in: false };
@@ -246,12 +247,13 @@ function setLook(k, x, y) {
   ripple = { x: px, y: py, t0: performance.now(), max: max + FEATHER * dpr };
 }
 
-function hover(k, x, y) {
-  if (k === hovered) return;
+function hover(k, x, y, nav = false) {
+  if (k === hovered && nav === viaNav) return;
   hovered = k;
-  quadEls.forEach((el, i) => el.classList.toggle("on", i === k));
+  viaNav = nav;
+  quadEls.forEach((el, i) => el.classList.toggle("on", i === k && !nav));
   navEls.forEach((el, i) => el.classList.toggle("on", i === k));
-  if (k >= 0) scrambleTo(wordEls[k], QUADS[k].word, { base: 120, per: 40 });
+  if (k >= 0 && !nav) scrambleTo(wordEls[k], QUADS[k].word, { base: 120, per: 40 });
   setLook(k, x, y);
 }
 
@@ -263,7 +265,7 @@ window.addEventListener("pointermove", (e) => {
   // once the name has moved up, the strip around it stays plain
   const inHeader = !nameEl.classList.contains("landing") && e.clientY < Math.max(130, H * 0.19);
   const quad = (e.clientY > H / 2 ? 2 : 0) + (e.clientX > W / 2 ? 1 : 0);
-  hover(link ? +link.dataset.k : inHeader ? -1 : quad, e.clientX, e.clientY);
+  hover(link ? +link.dataset.k : inHeader ? -1 : quad, e.clientX, e.clientY, !!link);
 });
 document.documentElement.addEventListener("mouseleave", () => {
   mouse.in = false;
@@ -271,7 +273,7 @@ document.documentElement.addEventListener("mouseleave", () => {
 });
 navEls.forEach((el) => el.addEventListener("focus", () => {
   idle = false;
-  hover(+el.dataset.k, 40, H / 2);
+  hover(+el.dataset.k, 40, H / 2, true);
 }));
 quadEls.forEach((el, k) => el.addEventListener("focus", () => {
   idle = false;
@@ -377,7 +379,7 @@ function compose(now) {
     drawGlitched(sctx, asc[k].c.canvas, r.x, r.y, qAlpha[k]);
   }
 
-  if (mouse.in && hovered >= 0) {
+  if (mouse.in && hovered >= 0 && !viaNav) {
     renderLens(hovered, mouse.x, mouse.y);
     sctx.drawImage(lens.canvas, mouse.x * dpr - lens.W / 2, mouse.y * dpr - lens.H / 2);
   }
@@ -440,7 +442,7 @@ function step() {
       shownFrame = idx;
     }
   }
-  for (let k = 0; k < 4; k++) qAlpha[k] += ((hovered === k ? 1 : 0) - qAlpha[k]) * (calm ? 1 : 0.2);
+  for (let k = 0; k < 4; k++) qAlpha[k] += ((hovered === k && !viaNav ? 1 : 0) - qAlpha[k]) * (calm ? 1 : 0.2);
   updateBurst(now);
   if (shownFrame >= 0) compose(now);
   stepTicker(dt);
