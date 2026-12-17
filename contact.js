@@ -24,7 +24,7 @@ form.addEventListener("submit", async (e) => {
   const data = Object.fromEntries(new FormData(form));
   const email = data.email.trim(), subject = data.subject.trim(), message = data.message.trim();
 
-  if (!subject) { statusEl.textContent = "what's it about?"; form.subject.focus(); return; }
+  if (!subject) { statusEl.textContent = "subject"; form.subject.focus(); return; }
   if (!message) { statusEl.textContent = "write a little something first"; form.message.focus(); return; }
   if (!email) { statusEl.textContent = "sign it with your email so i can write back"; form.email.focus(); return; }
   if (!form.email.checkValidity()) { statusEl.textContent = "that email doesn't look right"; form.email.focus(); return; }
