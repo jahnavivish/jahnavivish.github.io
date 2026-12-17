@@ -10,6 +10,7 @@
   <style>
     @font-face { font-family: "3Dumb"; src: url("fonts/3Dumb.ttf") format("truetype"); font-display: swap; }
     @font-face { font-family: "2Dumb"; src: url("fonts/2Dumb.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Jahnavi Hand"; src: url("fonts/JahnaviHand.ttf") format("truetype"); font-display: swap; size-adjust: 115%; }
 
     /* same colours as the projects quadrant on the home page (Shringar) */
     :root {
@@ -49,7 +50,7 @@
       text-shadow: 0 0 26px var(--glow), 0 0 6px color-mix(in srgb, var(--ink) 25%, transparent);
       view-transition-name: projects-title;
     }
-    .hint { margin: 26px 0 52px; font: 400 19px "2Dumb", var(--mono); opacity: 0.6; }
+    .hint { margin: 26px 0 52px; font: 400 19px "Jahnavi Hand", "2Dumb", var(--mono); opacity: 0.6; }
 
     /* each project is a scribbled heading you click to open, no boxes */
     #list { list-style: none; margin: 0; padding: 0; }
@@ -59,7 +60,7 @@
 
     .head { all: unset; display: block; cursor: pointer; }
     .head:focus-visible .name { outline: 1px dashed var(--ink); outline-offset: 8px; }
-    .no { display: inline-block; margin: 0 0 4px 2px; font: 400 19px "2Dumb", var(--mono); opacity: 0.6; transform: rotate(-7deg); }
+    .no { display: inline-block; margin: 0 0 4px 2px; font: 400 19px "Jahnavi Hand", "2Dumb", var(--mono); opacity: 0.6; transform: rotate(-7deg); }
     .name {
       position: relative; display: inline-block; transform: rotate(var(--rot)); transform-origin: left center;
       font: 400 clamp(34px, 3.5vw, 56px) / 1.05 "3Dumb", var(--mono); letter-spacing: 0.02em;
@@ -67,21 +68,21 @@
     }
     .head:hover .name { animation: wiggle 0.5s ease-in-out; }
     .open .name { text-shadow: 0 0 22px var(--glow); }
-    .blurb { display: block; margin: 10px 0 0 10px; font: 400 19px "2Dumb", var(--mono); opacity: 0.72; }
+    .blurb { display: block; margin: 10px 0 0 10px; font: 400 19px "Jahnavi Hand", "2Dumb", var(--mono); opacity: 0.72; }
     @keyframes wiggle { 30% { transform: rotate(calc(var(--rot) - 2deg)); } 65% { transform: rotate(calc(var(--rot) + 1.5deg)); } }
 
     .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
     .open .body { grid-template-rows: 1fr; }
     .body > div { overflow: hidden; }
     .inner { padding: 22px 0 4px 10px; }
-    .inner .when { margin: 0 0 14px; font: 400 19px "2Dumb", var(--mono); }
+    .inner .when { margin: 0 0 14px; font: 400 19px "Jahnavi Hand", "2Dumb", var(--mono); }
     .inner p, .inner li { font: 400 14px / 1.8 var(--mono); color: color-mix(in srgb, var(--ink) 55%, #fff); }
     .inner p { margin: 0 0 14px; max-width: 48ch; }
     .inner ul { margin: 0 0 16px; padding: 0; list-style: none; max-width: 48ch; }
     .inner li { position: relative; padding-left: 22px; margin-bottom: 8px; }
     .inner li::before { content: "*"; position: absolute; left: 2px; top: -3px; font: 400 22px "3Dumb", var(--mono); color: var(--ink); }
     .inner a { color: var(--ink); }
-    .inner .made { margin: 22px 0 0; font: 400 20px "2Dumb", var(--mono); transform: rotate(-1.5deg); transform-origin: left; }
+    .inner .made { margin: 22px 0 0; font: 400 20px "Jahnavi Hand", "2Dumb", var(--mono); transform: rotate(-1.5deg); transform-origin: left; }
     .made span { opacity: 0.6; }
     .links { display: flex; flex-wrap: wrap; gap: 14px 34px; margin: 26px 0 8px; }
     .links a {
@@ -105,7 +106,7 @@
     }
     #cap {
       position: absolute; z-index: 2; left: 16%; bottom: 7%; margin: 0; pointer-events: none;
-      font: 400 21px "2Dumb", var(--mono); transform: rotate(-3deg);
+      font: 400 21px "Jahnavi Hand", "2Dumb", var(--mono); transform: rotate(-3deg);
       text-shadow: 0 0 2px var(--bg), 0 0 8px var(--bg), 0 0 18px var(--bg);
       opacity: 0; transition: opacity 0.5s;
     }

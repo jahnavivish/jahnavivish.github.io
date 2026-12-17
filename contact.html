@@ -10,6 +10,7 @@
   <style>
     @font-face { font-family: "3Dumb"; src: url("fonts/3Dumb.ttf") format("truetype"); font-display: swap; }
     @font-face { font-family: "2Dumb"; src: url("fonts/2Dumb.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Jahnavi Hand"; src: url("fonts/JahnaviHand.ttf") format("truetype"); font-display: swap; size-adjust: 115%; }
 
     /* same colours as the resume / contact quadrant on the home page (Graphite) */
     :root {
@@ -55,17 +56,17 @@
       text-shadow: 0 0 26px var(--glow), 0 0 6px color-mix(in srgb, var(--ink) 25%, transparent);
       view-transition-name: contact-title;
     }
-    .hint { margin: 14px 0 38px; font: 400 19px "2Dumb", var(--mono); opacity: 0.6; }
+    .hint { margin: 14px 0 38px; font: 400 19px "Jahnavi Hand", "2Dumb", var(--mono); opacity: 0.6; }
 
     /* the form is a letter: written in my handwriting font on pen lines, no boxes */
     form { display: grid; gap: 18px; max-width: 520px; }
     .field { display: flex; align-items: baseline; gap: 12px; }
-    .field label { flex: none; font: 400 23px "2Dumb", var(--mono); opacity: 0.7; }
+    .field label { flex: none; font: 400 23px "Jahnavi Hand", "2Dumb", var(--mono); opacity: 0.7; }
     .line { position: relative; flex: 1; min-width: 0; color: color-mix(in srgb, var(--ink) 45%, transparent); transition: color 0.3s; }
     .line:focus-within, .line:hover { color: var(--ink); }
     input, textarea {
       box-sizing: border-box; width: 100%; margin: 0; padding: 2px 2px 4px; border: 0; border-radius: 0; outline: none;
-      background: transparent; color: var(--ink); font: 400 23px "2Dumb", var(--mono); letter-spacing: 0.02em;
+      background: transparent; color: var(--ink); font: 400 23px "Jahnavi Hand", "2Dumb", var(--mono); letter-spacing: 0.02em;
     }
     ::placeholder { color: inherit; opacity: 0.32; }
     .dear { display: block; margin: 10px 0 -4px; font: 400 34px "3Dumb", var(--mono); transform: rotate(-1.5deg); transform-origin: left;
@@ -80,7 +81,7 @@
     .field.sign { margin-top: 4px; }
     .trap { position: absolute; left: -9999px; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; }
-    #status { font: 400 20px "2Dumb", var(--mono); transform: rotate(-1deg); }
+    #status { font: 400 20px "Jahnavi Hand", "2Dumb", var(--mono); transform: rotate(-1deg); }
     .send {
       position: relative; flex: none; margin-right: 14px; padding: 8px 14px; cursor: pointer; border: 0; background: none;
       color: var(--ink); font: 400 34px "3Dumb", var(--mono); transform: rotate(-4deg);
@@ -90,7 +91,7 @@
     .send:disabled { opacity: 0.45; cursor: default; animation: none; }
     @keyframes wiggle { 25% { transform: rotate(-9deg) scale(1.06); } 55% { transform: rotate(1deg) scale(1.08); } 80% { transform: rotate(-5deg) scale(1.03); } }
 
-    .elsewhere { margin: 40px 0 0; font: 400 20px "2Dumb", var(--mono); }
+    .elsewhere { margin: 40px 0 0; font: 400 20px "Jahnavi Hand", "2Dumb", var(--mono); }
     .elsewhere span { opacity: 0.55; }
     .elsewhere a { position: relative; color: inherit; text-decoration: none; margin-left: 12px; outline: none; }
 
@@ -116,9 +117,9 @@
       box-shadow: 0 0 34px color-mix(in srgb, var(--ink) 30%, transparent), 0 0 30px rgba(0, 0, 0, 0.5);
     }
     #resume svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 16s linear infinite; }
-    #resume text { font: 400 19px "2Dumb", var(--mono); letter-spacing: 0.06em; fill: currentColor; }
+    #resume text { font: 400 19px "Jahnavi Hand", "2Dumb", var(--mono); letter-spacing: 0.06em; fill: currentColor; }
     #resume .mid { position: relative; font: 400 30px / 1 "3Dumb", var(--mono); text-align: center; text-shadow: 0 0 14px var(--glow); }
-    #resume .mid small { display: block; margin-top: 2px; font: 400 15px "2Dumb", var(--mono); transform: rotate(-6deg); opacity: 0.7; }
+    #resume .mid small { display: block; margin-top: 2px; font: 400 15px "Jahnavi Hand", "2Dumb", var(--mono); transform: rotate(-6deg); opacity: 0.7; }
     #resume::before {   /* a soft ring that breathes */
       content: ""; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid var(--line);
       animation: breathe 2.6s ease-in-out infinite;

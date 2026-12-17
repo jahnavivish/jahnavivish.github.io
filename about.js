@@ -16,7 +16,7 @@ const wordsEl = document.getElementById("words");
 const arrowsEl = document.getElementById("arrows");
 // ---- words ----
 
-const FONTS = ['"3Dumb"', '"2Dumb"'];
+const FONTS = ['"3Dumb"', '"Jahnavi Hand", "2Dumb"'];
 const SIZES = [1.25, 0.85, 1.05, 0.75, 1.15, 0.95];
 
 const items = ME.map((word, i) => {

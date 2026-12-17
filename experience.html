@@ -10,6 +10,7 @@
   <style>
     @font-face { font-family: "3Dumb"; src: url("fonts/3Dumb.ttf") format("truetype"); font-display: swap; }
     @font-face { font-family: "2Dumb"; src: url("fonts/2Dumb.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Jahnavi Hand"; src: url("fonts/JahnaviHand.ttf") format("truetype"); font-display: swap; size-adjust: 115%; }
 
     /* same colours as the experience quadrant on the home page (Y2K) */
     :root {
@@ -57,7 +58,7 @@
       text-shadow: 0 0 28px var(--glow), 0 0 8px color-mix(in srgb, var(--ink) 30%, transparent);
     }
     #title { view-transition-name: experience-title; }
-    .hint { margin: 16px 0 34px; font: 400 19px "2Dumb", var(--mono); opacity: 0.6; }
+    .hint { margin: 16px 0 34px; font: 400 19px "Jahnavi Hand", "2Dumb", var(--mono); opacity: 0.6; }
 
     #jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
     .job {
@@ -92,7 +93,7 @@
       padding: 2px 20px 20px calc(20px + 2ch + 16px);
       font: 400 14px / 1.7 var(--mono); color: color-mix(in srgb, var(--ink) 72%, #fff);
     }
-    .meta { margin: 0 0 10px; font: 400 18px "2Dumb", var(--mono); color: var(--ink); }
+    .meta { margin: 0 0 10px; font: 400 18px "Jahnavi Hand", "2Dumb", var(--mono); color: var(--ink); }
     .inner p { margin: 0 0 12px; }
     .inner ul { margin: 0 0 12px; padding: 0; list-style: none; }
     .inner li { position: relative; padding-left: 18px; margin-bottom: 6px; }
@@ -120,7 +121,7 @@
 
     #readout { display: grid; gap: 4px; justify-items: center; text-align: center; }
     #coords { font: 400 12px var(--mono); letter-spacing: 0.16em; opacity: 0.7; }
-    #label { font: 400 21px "2Dumb", var(--mono); letter-spacing: 0.03em; min-height: 1.2em; text-shadow: 0 0 14px var(--glow); }
+    #label { font: 400 21px "Jahnavi Hand", "2Dumb", var(--mono); letter-spacing: 0.03em; min-height: 1.2em; text-shadow: 0 0 14px var(--glow); }
 
     @media (max-width: 860px) {
       main { grid-template-columns: 1fr; }
