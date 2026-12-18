@@ -131,7 +131,7 @@ function openJob(i) {
   if (i < 0) {
     core.size = halo.size = ring.size = 0;
     target = null;
-    scrambleTo(labelEl, "drifting");
+    scrambleTo(labelEl, "soaring...");
     history.replaceState(null, "", location.pathname);
     return;
   }
@@ -200,7 +200,7 @@ function step(now) {
 // ---- go ----
 
 if (!window.ARRIVED) scrambleTo(titleEl, "experience", { delay: 150, base: 300, per: 60 });
-labelEl.textContent = "drifting";
+labelEl.textContent = "soaring...";
 fit();
 window.addEventListener("resize", fit);
 document.fonts.load('400 12px "JetBrains Mono"').then(fit);
