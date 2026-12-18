@@ -102,6 +102,36 @@
     .inner a:hover { text-decoration-color: var(--ink); }
     .inner > :last-child { margin-bottom: 0; }
 
+    /* photos under a job, like prints laid out on a desk */
+    .pics { display: flex; gap: 18px; margin: 18px -4px 4px; padding: 6px 4px 10px; overflow-x: auto; scrollbar-width: thin; }
+    .pic {
+      all: unset; box-sizing: border-box; flex: none; cursor: zoom-in; display: grid; gap: 6px; justify-items: center;
+      transform: rotate(var(--t)); transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .pic img {
+      display: block; height: 118px; width: auto; max-width: 220px; object-fit: cover; object-position: top;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45), 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent);
+    }
+    .pic span { font: 400 16px "Jahnavi Hand", "2Dumb", var(--mono); opacity: 0.75; white-space: nowrap; }
+    .pic:hover, .pic:focus-visible { transform: rotate(0deg) translateY(-3px); }
+    .pic:focus-visible img { outline: 1px dashed var(--ink); outline-offset: 4px; }
+
+    #look {
+      border: 0; padding: 0; margin: auto; max-width: 92vw; max-height: 92vh; background: transparent; color: var(--ink);
+      overflow: visible;
+    }
+    #look::backdrop { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(3px); }
+    #look figure { margin: 0; display: grid; gap: 12px; justify-items: center; }
+    #look img { display: block; max-width: 86vw; max-height: 80vh; width: auto; height: auto;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent); }
+    #look figcaption { font: 400 21px "Jahnavi Hand", "2Dumb", var(--mono); white-space: pre; }
+    #look button { all: unset; cursor: pointer; font: 400 34px "3Dumb", var(--mono); opacity: 0.7; transition: opacity 0.2s; }
+    #look button:hover, #look button:focus-visible { opacity: 1; }
+    #look .step { position: fixed; top: 50%; transform: translateY(-50%); padding: 12px; }
+    #look .prev { left: 2vw; }
+    #look .next { right: 2vw; }
+    #look .shut { position: fixed; top: 22px; right: 28px; font: 400 24px "Jahnavi Hand", "2Dumb", var(--mono); }
+
     #globe-wrap {
       position: sticky; top: 0; height: 100vh; display: grid; place-items: center; align-content: center; gap: 18px;
       pointer-events: none; user-select: none;
@@ -158,6 +188,16 @@
       <div id="readout"><span id="coords"></span><span id="label"></span></div>
     </aside>
   </main>
+
+  <dialog id="look" aria-label="Picture">
+    <figure>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button type="button" class="step prev" data-step="-1" aria-label="Previous">&larr;</button>
+    <button type="button" class="step next" data-step="1" aria-label="Next">&rarr;</button>
+    <button type="button" class="shut" data-close aria-label="Close">close</button>
+  </dialog>
 
   <script src="vendor/ascii-globe.js"></script>
   <script src="experience-bank.js"></script>

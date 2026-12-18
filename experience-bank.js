@@ -5,6 +5,7 @@
 // text:        blank line = new paragraph
 //              lines starting with "- " become bullets
 //              [words](https://link) makes a link
+// pics:        optional [file, caption] pairs, shown as a row of photos under the text
 
 const JOBS = [
   {
@@ -46,6 +47,18 @@ I interned in Tokyo on a multilingual AI real-estate platform. I analyzed Japane
     text: `
 At ZenX I built the frontend of Imagika, an AI image platform, and worked across the stack. It pulls in 5+ generative models for creating, editing, and analyzing images. I made the Fabric.js canvas editor (layers, undo/redo, templates), plus inpainting and outpainting with a custom mask-selection tool. I also built the gallery, with live job progress through Socket.IO. On the backend side I worked on model routing by request type and cost, automatic retries, and a content-safety pipeline. I also moved production from AWS to Azure, set up CI/CD, and added Stripe billing.
 `,
+    pics: [
+      ["experience/zen/cognition-overview.jpg", "cognition: overview"],
+      ["experience/zen/cognition-map.jpg", "cognition: the map"],
+      ["experience/zen/cognition-modules.jpg", "cognition: modules"],
+      ["experience/zen/cognition-attention.jpg", "cognition: attention"],
+      ["experience/zen/cognition-reflexes.jpg", "cognition: reflexes"],
+      ["experience/zen/cognition-memory.jpg", "cognition: memory"],
+      ["experience/zen/utterance-listen.jpg", "utterance: listen"],
+      ["experience/zen/utterance-stream.jpg", "utterance: the stream"],
+      ["experience/zen/utterance-diagram.jpg", "utterance: the diagram"],
+      ["experience/zen/utterance-chronicle.jpg", "utterance: the chronicle"],
+    ],
   },
   {
     name: "Arqence AI",
@@ -56,5 +69,12 @@ At ZenX I built the frontend of Imagika, an AI image platform, and worked across
     text: `
 I designed and built the first mobile app for Arqence's AI orchestration platform, using React Native, Expo, and TypeScript. The desktop product was dense, so I boiled it down to three tabs and swapped the internal jargon for plain language. I started with a 13-screen working prototype, then mapped 30+ backend endpoints to individual screens so the path to production was clear. I made two versions of mobile apps and helped with data visualization screens. I also helped with the marketing site, the brand assets, and how the product talks to customers.
 `,
+    pics: [
+      ["experience/arqence/orchestrator.jpg", "orchestrator"],
+      ["experience/arqence/portfolios.jpg", "portfolios"],
+      ["experience/arqence/enterprise-map.jpg", "enterprise map"],
+      ["experience/arqence/product.jpg", "a product"],
+      ["experience/arqence/document.jpg", "a document"],
+    ],
   },
 ];

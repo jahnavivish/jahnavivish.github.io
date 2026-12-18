@@ -69,6 +69,42 @@ function scrambleTo(el, text, { delay = 0, base = 200, per = 30 } = {}) {
   })();
 }
 
+// ---- pics ----
+
+// a row of photos under the text, each a little tilted. clicking one opens it big
+function pics(job, i) {
+  if (!job.pics || !job.pics.length) return "";
+  return `<div class="pics">${job.pics.map(([src, cap], k) => `
+    <button type="button" class="pic" data-job="${i}" data-k="${k}" style="--t:${(k % 2 ? 1 : -1) * (1 + (k * 7) % 3)}deg">
+      <img src="${esc(src)}" alt="${esc(cap)}" loading="lazy" decoding="async">
+      <span>${esc(cap)}</span>
+    </button>`).join("")}</div>`;
+}
+
+const look = document.getElementById("look");
+const lookImg = look.querySelector("img");
+const lookCap = look.querySelector("figcaption");
+let showing = null;   // [job, k]
+
+function show(j, k) {
+  const list = JOBS[j].pics;
+  k = (k + list.length) % list.length;
+  showing = [j, k];
+  lookImg.src = list[k][0];
+  lookImg.alt = list[k][1];
+  lookCap.textContent = `${list[k][1]}  ·  ${k + 1}/${list.length}`;
+  if (!look.open) look.showModal();
+}
+look.addEventListener("click", (e) => {
+  const step = e.target.closest("[data-step]");
+  if (step) return show(showing[0], showing[1] + +step.dataset.step);
+  if (e.target === look || e.target.closest("[data-close]")) look.close();
+});
+look.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") show(showing[0], showing[1] + 1);
+  if (e.key === "ArrowLeft") show(showing[0], showing[1] - 1);
+});
+
 // ---- list ----
 
 const items = JOBS.map((job, i) => {
@@ -85,11 +121,12 @@ const items = JOBS.map((job, i) => {
       <span class="place">${esc(job.place)}</span>
     </button>
     <div class="body" id="${li.id}-body" inert>
-      <div><div class="inner">${meta ? `<p class="meta">${meta}</p>` : ""}${toHtml(job.text || "")}</div></div>
+      <div><div class="inner">${meta ? `<p class="meta">${meta}</p>` : ""}${toHtml(job.text || "")}${pics(job, i)}</div></div>
     </div>`;
   listEl.appendChild(li);
   const btn = li.querySelector("button");
   btn.addEventListener("click", () => openJob(active === i ? -1 : i));
+  li.querySelectorAll(".pic").forEach((el) => el.addEventListener("click", () => show(+el.dataset.job, +el.dataset.k)));
   return { li, btn, body: li.querySelector(".body"), name: li.querySelector(".name") };
 });
 
